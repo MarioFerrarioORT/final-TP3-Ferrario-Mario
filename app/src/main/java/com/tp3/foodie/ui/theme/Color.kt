@@ -2,10 +2,16 @@ package com.tp3.foodie.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+// Colores del enunciado (UI02)
+val Naranja = Color(0xFFFF6B01)     // acción
+val Fondo = Color(0xFFFAFAFA)       // fondo de pantalla
+val Tarjeta = Color(0xFFFFFFFF)     // tarjetas
+val Busqueda = Color(0xFFE8E8E8)    // campo de búsqueda
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+// Otros
+val ChipDurazno = Color(0xFFFCE6D9) // chip Vegetarian y tallas S y L
+val ChipBeige = Color(0xFFF9F1DA)   // chips Fast Food e Ice Cream
+
+// Textos
+val TextoPrincipal = Color(0xFF000000)
+val TextoTenue = Color(0xFFACACAC)  // subtítulos
