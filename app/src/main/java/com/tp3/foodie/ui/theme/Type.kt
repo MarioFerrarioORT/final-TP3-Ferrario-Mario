@@ -23,31 +23,44 @@ val Typography = Typography(
     // Título de la barra superior ("Home", "Food", "Cart food")
     titleLarge = TextStyle(
         fontFamily = Poppins, fontWeight = FontWeight.Medium,
-        fontSize = 18.sp, lineHeight = 23.sp
+        fontSize = 23.sp, lineHeight = 26.sp
     ),
     // Nombre del plato en el detalle
     headlineMedium = TextStyle(
         fontFamily = Poppins, fontWeight = FontWeight.SemiBold,
-        fontSize = 22.sp, lineHeight = 30.sp
+        fontSize = 30.sp, lineHeight = 32.sp
     ),
     // Nombre del plato en tarjetas, secciones
     titleMedium = TextStyle(
         fontFamily = Poppins, fontWeight = FontWeight.SemiBold,
-        fontSize = 16.sp, lineHeight = 20.sp
+        fontSize = 20.sp, lineHeight = 24.sp
     ),
     // Texto normal (descripción)
     bodyMedium = TextStyle(
         fontFamily = Poppins, fontWeight = FontWeight.Normal,
-        fontSize = 13.sp, lineHeight = 18.sp
+        fontSize = 12.sp, lineHeight = 20.sp
     ),
     // Subtítulos pequeños (categoría del plato)
     bodySmall = TextStyle(
         fontFamily = Poppins, fontWeight = FontWeight.Normal,
-        fontSize = 11.sp, lineHeight = 12.sp
+        fontSize = 12.sp, lineHeight = 16.sp
+    ),
+    bodyLarge = TextStyle(
+        fontFamily = Poppins, fontWeight = FontWeight.Medium,
+        fontSize = 20.sp, lineHeight = 26.sp
     ),
     // Botones y chips
     labelLarge = TextStyle(
         fontFamily = Poppins, fontWeight = FontWeight.Medium,
-        fontSize = 14.sp, lineHeight = 20.sp
-    )
+        fontSize = 13.sp, lineHeight = 20.sp
+    ),
+
+    labelMedium = TextStyle(
+        fontFamily = Poppins, fontWeight = FontWeight.Medium,
+        fontSize = 12.sp, lineHeight = 16.sp
+    ),
+    labelSmall = TextStyle(
+        fontFamily = Poppins, fontWeight = FontWeight.Medium,
+        fontSize = 11.sp, lineHeight = 16.sp
+    ),
 )

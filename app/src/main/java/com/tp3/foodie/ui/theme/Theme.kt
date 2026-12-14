@@ -50,6 +50,7 @@ private fun TemaPreview() {
                 }
             }
             Text("Foodie", fontFamily = Itim, fontSize = 40.sp)
+            Text("Prawn Mix Salad", style = MaterialTheme.typography.titleLarge)
             Text("Prawn Mix Salad", style = MaterialTheme.typography.headlineMedium)
             Text("Prawn mix salad", style = MaterialTheme.typography.titleMedium)
             Text("Seafood rice", style = MaterialTheme.typography.bodySmall, color = TextoTenue)
