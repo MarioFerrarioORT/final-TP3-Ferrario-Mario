@@ -11,8 +11,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -109,7 +112,9 @@ fun FoodieBottomBar(
     )
     val forma = BarraConRelieve(indice, DestinoBarra.entries.size)
 
-    Box(modifier.fillMaxWidth().height(ALTURA_RELIEVE + ALTURA_BARRA)) {
+    val inferior = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+
+    Box(modifier.fillMaxWidth().height(ALTURA_RELIEVE + ALTURA_BARRA + inferior)) {
         // Fondo blanco con la curva y la sombra
         Box(
             Modifier
@@ -121,6 +126,7 @@ fun FoodieBottomBar(
         Row(
             Modifier
                 .align(Alignment.BottomCenter)
+                .padding(bottom = inferior)
                 .fillMaxWidth()
                 .height(ALTURA_BARRA),
             horizontalArrangement = Arrangement.SpaceEvenly,

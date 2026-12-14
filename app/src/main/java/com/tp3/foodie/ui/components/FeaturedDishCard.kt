@@ -70,13 +70,13 @@ fun FeaturedDishCard(
             }
         }
         // Foto del plato
-        Box(Modifier.size(161.dp).clip(CircleShape).background(ChipDurazno))
+        Box(Modifier.size(160.dp).clip(CircleShape).background(ChipDurazno))
         FavoriteBadge(
             active = dish.isFavorite,
             onClick = onFavoriteClick,
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .padding(top = 40.dp, end = 30.dp)
+                .padding(top = 40.dp, end = 2.dp)
         )
         Box(
             Modifier
@@ -92,7 +92,7 @@ fun FeaturedDishCard(
     }
 }
 
-@Preview(showBackground = true, backgroundColor = 0xFFFAFAFA, widthDp = 270)
+@Preview(showBackground = true, backgroundColor = 0xFFFAFAFA, widthDp = 214)
 @Composable
 private fun FeaturedDishCardPreview() {
     FoodieTheme {

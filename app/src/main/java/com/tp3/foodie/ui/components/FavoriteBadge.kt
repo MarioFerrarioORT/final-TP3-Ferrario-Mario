@@ -27,7 +27,7 @@ fun FavoriteBadge(
     active: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    size: Dp = 26.dp
+    size: Dp = 24.dp
 ) {
     Box(
         modifier

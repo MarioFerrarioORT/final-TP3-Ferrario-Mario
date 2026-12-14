@@ -4,9 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.tp3.foodie.ui.screens.home.HomeScreen
 import com.tp3.foodie.ui.screens.splash.SplashScreen
-
+import com.tp3.foodie.ui.screens.home.HomeRoute
 @Composable
 fun AppNavHost() {
     val navController = rememberNavController()
@@ -25,8 +24,9 @@ fun AppNavHost() {
                 }
             )
         }
+
         composable(Screen.Home.route) {
-            HomeScreen()
+            HomeRoute(onDishClick = { /* paso 5: abrir el detalle */ })
         }
     }
 }
