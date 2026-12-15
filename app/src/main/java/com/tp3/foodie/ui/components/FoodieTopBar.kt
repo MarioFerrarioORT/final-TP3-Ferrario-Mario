@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -56,21 +57,16 @@ fun FoodieTopBar(
 
 @Composable
 fun UserAvatar(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Box(
-        modifier
+    Image(
+        painter = painterResource(R.drawable.avatar),
+        contentDescription = "Profile",
+        contentScale = ContentScale.Crop,
+        modifier = modifier
             .size(50.dp)
-            .clip(RoundedCornerShape(13.dp))
-            .background(Naranja)
-            .clickable { onClick() },
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            painterResource(R.drawable.ic_user),
-            contentDescription = "Profile",
-            tint = Color.White,
-            modifier = Modifier.size(50.dp)
-        )
-    }
+            .clip(RoundedCornerShape(14.dp))
+            .clickable(onClick = onClick)
+            .background(color = Naranja)
+    )
 }
 
 @Preview(showBackground = true, backgroundColor = 0xFFFAFAFA, widthDp = 430)

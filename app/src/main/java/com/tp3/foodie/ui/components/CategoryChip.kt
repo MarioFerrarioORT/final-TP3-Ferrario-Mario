@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.tp3.foodie.R
 import com.tp3.foodie.ui.theme.ChipBeige
 import com.tp3.foodie.ui.theme.ChipDurazno
 import com.tp3.foodie.ui.theme.FoodieTheme
@@ -42,14 +43,22 @@ fun CategoryChip(
             .clip(RoundedCornerShape(13.dp))
             .background(fondo)
             .clickable { onClick() }
-            .padding(horizontal = 14.dp, vertical = 13.dp),
+            .padding(
+                start = if (icon != null) 10.dp else 14.dp,
+                end = 11.dp,
+                top = 9.5.dp,
+                bottom = 9.5.dp
+            ),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (icon != null) {
-            Image(painterResource(icon), contentDescription = null, modifier = Modifier.size(24.dp))
-            Spacer(Modifier.width(8.dp))
+            Image(painterResource(icon), contentDescription = null, modifier = Modifier.size(30.dp))
+            Spacer(Modifier.width(7.dp))
         }
-        Text(text, style = MaterialTheme.typography.labelLarge, color = colorTexto)
+        Text(
+            text,
+            style = MaterialTheme.typography.labelLarge,
+            color = colorTexto)
     }
 }
 
@@ -57,10 +66,10 @@ fun CategoryChip(
 @Composable
 private fun CategoryChipPreview() {
     FoodieTheme {
-        Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            CategoryChip("Vegetarian", ChipDurazno, selected = false, onClick = {})
-            CategoryChip("Fast Food", ChipBeige, selected = false, onClick = {})
-            CategoryChip("Ice Cream", ChipBeige, selected = true, onClick = {})
+        Row(Modifier.padding(10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            CategoryChip("Vegetarian", ChipDurazno, selected = false, onClick = {}, icon = R.drawable.ic_vegetarian)
+            CategoryChip("Fast Food", ChipBeige, selected = false, onClick = {}, icon = R.drawable.ic_fastfood)
+            CategoryChip("Ice Cream", ChipBeige, selected = true, onClick = {}, icon = R.drawable.ic_icecream)
         }
     }
 }

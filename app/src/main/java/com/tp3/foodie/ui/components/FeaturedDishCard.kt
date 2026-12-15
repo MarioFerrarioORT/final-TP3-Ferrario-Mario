@@ -1,5 +1,6 @@
 package com.tp3.foodie.ui.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -22,9 +23,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.tp3.foodie.R
 import com.tp3.foodie.model.Dish
 import com.tp3.foodie.model.platosEjemplo
 import com.tp3.foodie.ui.comoPrecio
@@ -34,6 +37,7 @@ import com.tp3.foodie.ui.theme.Naranja
 import com.tp3.foodie.ui.theme.Tarjeta
 import com.tp3.foodie.ui.theme.TextoTenue
 
+val AnchoTarjetaDestacada = 214.dp
 @Composable
 fun FeaturedDishCard(
     dish: Dish,
@@ -43,12 +47,12 @@ fun FeaturedDishCard(
     modifier: Modifier = Modifier
 ) {
     Box(
-        modifier.width(214.dp).height(362.dp),
+        modifier.width(AnchoTarjetaDestacada).height(362.dp),
         contentAlignment = Alignment.TopCenter
     ) {
         Card(
             modifier = Modifier
-                .width(214.dp)
+                .width(AnchoTarjetaDestacada)
                 .padding(top = 32.dp, bottom = 30.dp)
                 .clickable { onClick() },
             shape = RoundedCornerShape(18.dp),
@@ -56,12 +60,13 @@ fun FeaturedDishCard(
             elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
         ) {
             Column(
-                Modifier.fillMaxSize().padding(top = 130.dp),
+                Modifier.fillMaxSize().padding(top = 144.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(dish.name, style = MaterialTheme.typography.titleMedium)
+                Spacer(Modifier.height(6.dp))
                 Text(dish.category, style = MaterialTheme.typography.bodySmall, color = TextoTenue)
-                Spacer(Modifier.height(45.dp))
+                Spacer(Modifier.height(27.dp))
                 Text(
                     dish.price.comoPrecio(),
                     style = MaterialTheme.typography.titleMedium,
@@ -70,13 +75,13 @@ fun FeaturedDishCard(
             }
         }
         // Foto del plato
-        Box(Modifier.size(160.dp).clip(CircleShape).background(ChipDurazno))
+        Box(Modifier.padding(top =13.dp).size(161.dp).clip(CircleShape).background(ChipDurazno))
         FavoriteBadge(
             active = dish.isFavorite,
             onClick = onFavoriteClick,
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .padding(top = 40.dp, end = 2.dp)
+                .padding(top = 40.dp, end = 4.dp)
         )
         Box(
             Modifier
@@ -87,7 +92,11 @@ fun FeaturedDishCard(
                 .clickable { onNextClick() },
             contentAlignment = Alignment.Center
         ) {
-            Text("›", color = Color.White, fontSize = 28.sp)
+            Image(
+                painter = painterResource(R.drawable.ic_arrow),
+                contentDescription = "Next dish",
+                modifier = Modifier.size(25.dp)
+            )
         }
     }
 }

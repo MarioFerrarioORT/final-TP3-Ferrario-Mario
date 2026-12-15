@@ -36,6 +36,8 @@ import com.tp3.foodie.ui.components.*
 import com.tp3.foodie.ui.theme.*
 import kotlinx.coroutines.launch
 import kotlin.math.absoluteValue
+import androidx.compose.ui.platform.LocalConfiguration
+import com.tp3.foodie.R
 
 @Composable
 fun HomeScreen(
@@ -52,6 +54,8 @@ fun HomeScreen(
     val scope = rememberCoroutineScope()
     val pagerState = rememberPagerState(pageCount = { state.destacados.size })
     val listaPopulares = rememberLazyListState()
+    val anchoPantalla = LocalConfiguration.current.screenWidthDp.dp
+    val margenCarrusel = (anchoPantalla - AnchoTarjetaDestacada) / 2
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -80,13 +84,13 @@ fun HomeScreen(
                 query = state.busqueda,
                 onQueryChange = onBusquedaChange,
                 onFilterClick = onFiltroClick,
-                modifier = Modifier.padding(horizontal = 20.dp)
+                modifier = Modifier.padding(start = 25.dp, end = 20.dp)
             )
             Spacer(Modifier.height(25.dp))
             Row(
                 Modifier
                     .horizontalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp),
+                    .padding(start = 25.dp, end = 20.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 state.categorias.forEachIndexed { indice, categoria ->
@@ -94,11 +98,12 @@ fun HomeScreen(
                         text = categoria,
                         background = if (indice == 0) ChipDurazno else ChipBeige,
                         selected = categoria == state.categoriaActiva,
-                        onClick = { onCategoriaClick(categoria) }
+                        onClick = { onCategoriaClick(categoria) },
+                        icon = iconoDeCategoria(categoria)
                     )
                 }
             }
-            Spacer(Modifier.height(25.dp))
+            Spacer(Modifier.height(30.dp))   // antes 25
 
             if (state.destacados.isEmpty() && state.populares.isEmpty()) {
                 Box(
@@ -111,15 +116,15 @@ fun HomeScreen(
                 if (state.destacados.isNotEmpty()) {
                     HorizontalPager(
                         state = pagerState,
-                        contentPadding = PaddingValues(horizontal = 110.dp),
-                        pageSpacing = 10.dp,
+                        contentPadding = PaddingValues(horizontal = margenCarrusel),
+                        pageSpacing = 0.dp,
                         modifier = Modifier.fillMaxWidth()
                     ) { pagina ->
                         val plato = state.destacados[pagina]
 
                         val distancia = ((pagerState.currentPage - pagina) +
                                 pagerState.currentPageOffsetFraction).absoluteValue.coerceIn(0f, 1f)
-                        val escala = lerp(1f, 0.85f, distancia)
+                        val escala = lerp(1f, 0.76f, distancia)
                         FeaturedDishCard(
                             dish = plato,
                             onClick = { onDishClick(plato.id) },
@@ -139,7 +144,7 @@ fun HomeScreen(
                     }
                 }
 
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(30.dp))
                 Row(
                     Modifier.fillMaxWidth().padding(horizontal = 20.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -172,6 +177,13 @@ fun HomeScreen(
             Spacer(Modifier.height(24.dp))
         }
     }
+}
+
+private fun iconoDeCategoria(categoria: String): Int? = when (categoria) {
+    "Vegetarian" -> R.drawable.ic_vegetarian
+    "Fast Food" -> R.drawable.ic_fastfood
+    "Ice Cream" -> R.drawable.ic_icecream
+    else -> null
 }
 
 @Preview(showBackground = true, widthDp = 430, heightDp = 932)
