@@ -38,7 +38,14 @@ fun AppNavHost(cartViewModel: CartViewModel = hiltViewModel()) {
         }
 
         composable(Screen.Home.route) {
-            HomeRoute(onDishClick = { id -> navController.navigate(Screen.Detail.crear(id)) })
+            HomeRoute(
+                onDishClick = {
+                id -> navController.navigate(Screen.Detail.crear(id))
+                },
+                onCartClick = {
+                    navController.navigate(Screen.Cart.route) { launchSingleTop = true }
+                }
+            )
         }
 
         composable(

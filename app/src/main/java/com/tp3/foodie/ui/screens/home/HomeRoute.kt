@@ -24,6 +24,7 @@ import com.tp3.foodie.ui.debug.ScenarioDialog
 @Composable
 fun HomeRoute(
     onDishClick: (String) -> Unit,
+    onCartClick: () -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
@@ -46,6 +47,7 @@ fun HomeRoute(
                 when (destino) {
                     DestinoBarra.HOME -> viewModel.onSoloFavoritos(false)
                     DestinoBarra.FAVORITES -> viewModel.onSoloFavoritos(true)   // NAV04
+                    DestinoBarra.BAG -> onCartClick()
                     else -> aviso()                                             // NAV05
                 }
             },
