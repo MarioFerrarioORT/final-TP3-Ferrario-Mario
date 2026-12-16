@@ -52,7 +52,7 @@ fun CartLineCard(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(Modifier.size(130.dp), contentAlignment = Alignment.Center) {
-                Box(Modifier.size(125.dp).clip(CircleShape).background(ChipDurazno))
+                DishImage(url = linea.imageUrl, contentDescription = linea.name, modifier = Modifier.size(125.dp))
             }
             Spacer(Modifier.width(9.dp))
             Column(Modifier.weight(1f)) {

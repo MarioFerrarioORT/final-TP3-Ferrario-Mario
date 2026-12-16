@@ -75,7 +75,11 @@ fun FeaturedDishCard(
             }
         }
         // Foto del plato
-        Box(Modifier.padding(top =13.dp).size(161.dp).clip(CircleShape).background(ChipDurazno))
+        DishImage(
+            url = dish.imageUrl,
+            contentDescription = dish.name,
+            modifier = Modifier.padding(top = 13.dp).size(161.dp)
+        )
         FavoriteBadge(
             active = dish.isFavorite,
             onClick = onFavoriteClick,

@@ -56,7 +56,7 @@ fun PopularDishCard(
 
             {
 
-            Box(Modifier.size(75.dp).clip(CircleShape).background(ChipDurazno))
+            DishImage(url = dish.imageUrl, contentDescription = dish.name, modifier = Modifier.size(75.dp))
             Spacer(Modifier.width(10.dp))
             Column {
                 Text(

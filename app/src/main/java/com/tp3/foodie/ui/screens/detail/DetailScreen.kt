@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -24,7 +23,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
@@ -35,6 +33,7 @@ import com.tp3.foodie.R
 import com.tp3.foodie.model.detallesEjemplo
 import com.tp3.foodie.ui.comoPrecio
 import com.tp3.foodie.ui.components.CartIconButton
+import com.tp3.foodie.ui.components.DishImage
 import com.tp3.foodie.ui.components.DishPhotoWithLeaves
 import com.tp3.foodie.ui.components.FavoriteBadge
 import com.tp3.foodie.ui.components.FoodieButton
@@ -84,11 +83,10 @@ fun DetailScreen(
                     .verticalScroll(rememberScrollState())
             ) {
                 DishPhotoWithLeaves {
-                    Box(
-                        Modifier
-                            .size(240.dp)
-                            .clip(CircleShape)
-                            .background(Color.LightGray)
+                    DishImage(
+                        url = plato.imageUrl,
+                        contentDescription = plato.name,
+                        modifier = Modifier.size(263.dp)
                     )
                 }
                 QuantityPill(

@@ -33,6 +33,7 @@ fun HomeRoute(
                 DestinoBarra.FAVORITES -> viewModel.onSoloFavoritos(true)   // NAV04
                 else -> aviso()                                             // NAV05
             }
-        }
+        },
+        onReintentar = viewModel::reintentar
     )
 }

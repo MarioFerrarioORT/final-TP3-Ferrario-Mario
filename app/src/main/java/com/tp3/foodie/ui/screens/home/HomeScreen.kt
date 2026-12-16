@@ -39,6 +39,8 @@ import kotlin.math.absoluteValue
 import androidx.compose.ui.platform.LocalConfiguration
 import com.tp3.foodie.R
 import com.tp3.foodie.model.categoriasEjemplo
+import com.tp3.foodie.data.ErrorApp
+import com.tp3.foodie.ui.mensaje
 
 @Composable
 fun HomeScreen(
@@ -50,7 +52,8 @@ fun HomeScreen(
     onFavoritoClick: (String) -> Unit,
     onMenuClick: () -> Unit,
     onAvatarClick: () -> Unit,
-    onBarraSelect: (DestinoBarra) -> Unit
+    onBarraSelect: (DestinoBarra) -> Unit,
+    onReintentar: () -> Unit
 ) {
     val scope = rememberCoroutineScope()
     val pagerState = rememberPagerState(pageCount = { state.destacados.size })
@@ -106,13 +109,12 @@ fun HomeScreen(
             }
             Spacer(Modifier.height(30.dp))   // antes 25
 
-            if (state.destacados.isEmpty() && state.populares.isEmpty()) {
-                Box(
-                    Modifier.fillMaxWidth().height(24.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text("No results", style = MaterialTheme.typography.bodyLarge, color = TextoTenue)
-                }
+            if (state.cargando) {
+                EstadoCargando()
+            } else if (state.error != null) {
+                EstadoError(state.error.mensaje(), onReintentar)
+            } else if (state.destacados.isEmpty() && state.populares.isEmpty()) {
+                EstadoVacio("No results")
             } else {
                 if (state.destacados.isNotEmpty()) {
                     HorizontalPager(
@@ -200,7 +202,33 @@ private fun HomeScreenPreview() {
             ),
             onBusquedaChange = {}, onFiltroClick = {}, onCategoriaClick = {},
             onDishClick = {}, onFavoritoClick = {},
-            onMenuClick = {}, onAvatarClick = {}, onBarraSelect = {}
+            onMenuClick = {}, onAvatarClick = {}, onBarraSelect = {}, onReintentar = {}
+        )
+    }
+}
+
+@Preview(showBackground = true, widthDp = 430, heightDp = 932)
+@Composable
+private fun HomeScreenCargandoPreview() {
+    FoodieTheme {
+        HomeScreen(
+            state = HomeUiState(categorias = categoriasEjemplo, cargando = true),
+            onBusquedaChange = {}, onFiltroClick = {}, onCategoriaClick = {},
+            onDishClick = {}, onFavoritoClick = {},
+            onMenuClick = {}, onAvatarClick = {}, onBarraSelect = {}, onReintentar = {}
+        )
+    }
+}
+
+@Preview(showBackground = true, widthDp = 430, heightDp = 932)
+@Composable
+private fun HomeScreenErrorPreview() {
+    FoodieTheme {
+        HomeScreen(
+            state = HomeUiState(categorias = categoriasEjemplo, error = ErrorApp.SinConexion),
+            onBusquedaChange = {}, onFiltroClick = {}, onCategoriaClick = {},
+            onDishClick = {}, onFavoritoClick = {},
+            onMenuClick = {}, onAvatarClick = {}, onBarraSelect = {}, onReintentar = {}
         )
     }
 }
