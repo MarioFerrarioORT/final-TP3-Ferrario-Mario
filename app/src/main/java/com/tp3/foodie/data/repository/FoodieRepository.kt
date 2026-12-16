@@ -12,8 +12,11 @@ import com.tp3.foodie.model.Store
 import kotlinx.coroutines.CancellationException
 import retrofit2.HttpException
 import java.io.IOException
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class FoodieRepository(private val api: FoodieApi) {
+@Singleton
+class FoodieRepository @Inject constructor(private val api: FoodieApi) {
 
     suspend fun obtenerTienda(): Resultado<Store> =
         llamar { api.getStore().data.toModel() }
