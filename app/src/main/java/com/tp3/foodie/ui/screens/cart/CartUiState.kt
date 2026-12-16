@@ -12,8 +12,10 @@ data class CartUiState(
     val lineas: List<CartLine> = emptyList(),
     val pedidos: List<Order> = emptyList(),
     val deliveryFee: Double = 0.0,
-    val lineaPorQuitar: CartLine? = null
+    val lineaPorQuitar: CartLine? = null,
+    val tiendaLista: Boolean = true
 ) {
     val totales: CartTotals get() = lineas.totales(deliveryFee)
-    val puedeHacerCheckout: Boolean get() = lineas.isNotEmpty()
+    // UI05: sin líneas (o sin el envío leído) el Checkout queda deshabilitado
+    val puedeHacerCheckout: Boolean get() = lineas.isNotEmpty() && tiendaLista
 }

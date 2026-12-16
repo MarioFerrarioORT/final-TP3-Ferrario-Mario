@@ -2,29 +2,25 @@ package com.tp3.foodie.ui.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.tp3.foodie.model.CartLine
-import com.tp3.foodie.model.agregar
 import com.tp3.foodie.model.totalItems
-import com.tp3.foodie.ui.screens.detail.DetailRoute
-import com.tp3.foodie.ui.screens.splash.SplashScreen
-import com.tp3.foodie.ui.screens.home.HomeRoute
-import com.tp3.foodie.model.Order
-import com.tp3.foodie.model.aPedido
 import com.tp3.foodie.ui.screens.cart.CartRoute
+import com.tp3.foodie.ui.screens.cart.CartViewModel
+import com.tp3.foodie.ui.screens.detail.DetailRoute
+import com.tp3.foodie.ui.screens.home.HomeRoute
+import com.tp3.foodie.ui.screens.splash.SplashScreen
+
 @Composable
-fun AppNavHost() {
+fun AppNavHost(cartViewModel: CartViewModel = hiltViewModel()) {
     val navController = rememberNavController()
-    var carrito by remember { mutableStateOf(emptyList<CartLine>()) }
-    var pedidos by remember { mutableStateOf(emptyList<Order>()) }
-    val deliveryFee = 2.5
+    // Un solo CartViewModel para toda la app: Detalle y Carrito ven el mismo carrito
+    val cart by cartViewModel.datos.collectAsStateWithLifecycle()
 
     NavHost(
         navController = navController,
@@ -51,34 +47,28 @@ fun AppNavHost() {
         ) { entry ->
             DetailRoute(
                 dishId = entry.arguments?.getString("dishId") ?: "",
-                itemsCarrito = carrito.totalItems,
-                onAddToCart = { carrito = carrito.agregar(it) },
+                itemsCarrito = cart.lineas.totalItems,          // NAV06: suma de cantidades
+                onAddToCart = cartViewModel::agregar,
                 onCartClick = {
                     navController.navigate(Screen.Cart.route) {
-                        popUpTo(Screen.Home.route)
+                        popUpTo(Screen.Home.route)               // NAV01: atrás vuelve al Home
                         launchSingleTop = true
                     }
                 },
-                onBack = { navController.popBackStack() },
+                onBack = { navController.popBackStack() }
             )
         }
 
         composable(Screen.Cart.route) {
             CartRoute(
-                lineas = carrito,
-                pedidos = pedidos,
-                deliveryFee = deliveryFee,
-                onLineasChange = { carrito = it },
-                onCheckout = {
-                    val ahora = System.currentTimeMillis()
-                    pedidos = listOf(
-                        carrito.aPedido((pedidos.size + 1).toLong(), deliveryFee, ahora)
-                    ) + pedidos
-                    carrito = emptyList()
-                }
+                lineas = cart.lineas,
+                pedidos = cart.pedidos,
+                deliveryFee = cart.deliveryFee,
+                onCambiarCantidad = cartViewModel::cambiarCantidad,
+                onQuitar = cartViewModel::quitar,
+                onCheckout = cartViewModel::confirmarPedido,
+                onAbierto = cartViewModel::cargarTienda
             )
         }
     }
-
-
 }
