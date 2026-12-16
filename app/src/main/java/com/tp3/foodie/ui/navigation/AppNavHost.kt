@@ -58,7 +58,8 @@ fun AppNavHost() {
                         popUpTo(Screen.Home.route)
                         launchSingleTop = true
                     }
-                }
+                },
+                onBack = { navController.popBackStack() },
             )
         }
 

@@ -1,5 +1,6 @@
 package com.tp3.foodie.data.repository
 
+import android.util.Log
 import com.google.gson.JsonParseException
 import com.tp3.foodie.data.ErrorApp
 import com.tp3.foodie.data.Resultado
@@ -46,12 +47,15 @@ class FoodieRepository @Inject constructor(private val api: FoodieApi) {
         } catch (e: CancellationException) {
             throw e
         } catch (e: HttpException) {
+            Log.e("Foodie", "HTTP ${e.code()}", e)
             Resultado.Fallo(
                 if (e.code() == 404) ErrorApp.NoEncontrado else ErrorApp.Servidor(e.code())
             )
         } catch (e: IOException) {
+            Log.e("Foodie", "Sin conexión", e)
             Resultado.Fallo(ErrorApp.SinConexion)
         } catch (e: JsonParseException) {
+            Log.e("Foodie", "JSON inválido", e)
             Resultado.Fallo(ErrorApp.RespuestaInvalida)
         }
 }
