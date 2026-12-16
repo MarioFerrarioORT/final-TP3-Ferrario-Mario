@@ -13,6 +13,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 
 sealed interface DetalleEstado {
     data object Cargando : DetalleEstado
@@ -30,6 +33,15 @@ class DetailViewModel @Inject constructor(
 
     private val _estado = MutableStateFlow<DetalleEstado>(DetalleEstado.Cargando)
     val estado: StateFlow<DetalleEstado> = _estado.asStateFlow()
+
+    // Si el plato es favorito o no sale de Room y se actualiza solo (RF08)
+    val favorito: StateFlow<Boolean> = repositorio.favoritos
+        .map { dishId in it }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    fun alternarFavorito() {
+        viewModelScope.launch { repositorio.alternarFavorito(dishId) }
+    }
 
     init { cargar() }
 

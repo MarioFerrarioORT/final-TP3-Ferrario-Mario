@@ -41,11 +41,11 @@ fun DetailRoute(
 ) {
     val context = LocalContext.current
     val estado by viewModel.estado.collectAsStateWithLifecycle()
-
+    val favorito by viewModel.favorito.collectAsStateWithLifecycle()
 
     var talla by rememberSaveable(dishId) { mutableStateOf("M") }
     var cantidad by rememberSaveable(dishId) { mutableIntStateOf(1) }
-    var favorito by rememberSaveable(dishId) { mutableStateOf(false) }
+
 
     val avisoProximamente = {
         Toast.makeText(context, "Coming soon", Toast.LENGTH_SHORT).show()
@@ -72,7 +72,7 @@ fun DetailRoute(
                 onTallaChange = { talla = it },
                 onMenos = { if (cantidad > 1) cantidad-- },
                 onMas = { cantidad++ },
-                onFavoritoClick = { favorito = !favorito },
+                onFavoritoClick = viewModel::alternarFavorito,
                 onReviewsClick = avisoProximamente,
                 onAddToCart = {
                     onAddToCart(

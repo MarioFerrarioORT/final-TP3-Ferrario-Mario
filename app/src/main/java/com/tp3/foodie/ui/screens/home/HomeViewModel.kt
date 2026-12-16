@@ -24,14 +24,22 @@ class HomeViewModel @Inject constructor(
     private val _estado = MutableStateFlow(HomeUiState(cargando = true))
     val estado: StateFlow<HomeUiState> = _estado.asStateFlow()
 
+    // Lo que devolvió el servidor, sin marcar favoritos ni filtrar
     private var destacadosApi: List<Dish> = emptyList()
     private var popularesApi: List<Dish> = emptyList()
 
+    // RF08: los favoritos salen de Room y se actualizan solos
     private var favoritos: Set<String> = emptySet()
 
     private var cargaJob: Job? = null
 
     init {
+        viewModelScope.launch {
+            repositorio.favoritos.collect { ids ->
+                favoritos = ids
+                publicar()
+            }
+        }
         cargarCategorias()
         cargar()
     }
@@ -43,6 +51,7 @@ class HomeViewModel @Inject constructor(
         }
     }
 
+    // Una sola consulta activa: si llega otra, se cancela la anterior
     private fun cargar(espera: Long = 0) {
         cargaJob?.cancel()
         cargaJob = viewModelScope.launch {
@@ -63,6 +72,7 @@ class HomeViewModel @Inject constructor(
             if (d is Resultado.Exito && p is Resultado.Exito) {
                 destacadosApi = d.datos
                 popularesApi = p.datos
+                _estado.update { it.copy(cargando = false, error = null) }
                 publicar()
             } else {
                 val error = (d as? Resultado.Fallo)?.error ?: (p as? Resultado.Fallo)?.error
@@ -71,15 +81,14 @@ class HomeViewModel @Inject constructor(
         }
     }
 
+    // Arma las listas visibles: marca favoritos y aplica "solo favoritos"
     private fun publicar() {
         _estado.update { actual ->
             fun List<Dish>.visibles() = map { it.copy(isFavorite = it.id in favoritos) }
                 .filter { !actual.soloFavoritos || it.isFavorite }
             actual.copy(
                 destacados = destacadosApi.visibles(),
-                populares = popularesApi.visibles(),
-                cargando = false,
-                error = null
+                populares = popularesApi.visibles()
             )
         }
     }
@@ -94,21 +103,24 @@ class HomeViewModel @Inject constructor(
         cargar()
     }
 
+    // NAV03: el botón de filtro limpia búsqueda y categoría
     fun onFiltroClick() {
         _estado.update { it.copy(busqueda = "", categoriaActiva = null) }
         cargar()
     }
 
+    // Se guarda en Room; el Flow de favoritos avisa y se vuelve a publicar solo
     fun onFavoritoClick(id: String) {
-        favoritos = if (id in favoritos) favoritos - id else favoritos + id
-        publicar()
+        viewModelScope.launch { repositorio.alternarFavorito(id) }
     }
 
+    // NAV04: la barra inferior (Home / Favorites)
     fun onSoloFavoritos(activo: Boolean) {
         _estado.update { it.copy(soloFavoritos = activo) }
         publicar()
     }
 
+    // RF04: repite la última consulta (misma búsqueda y categoría)
     fun reintentar() {
         if (_estado.value.categorias.isEmpty()) cargarCategorias()
         cargar()
