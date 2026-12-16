@@ -8,9 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import com.tp3.foodie.model.CartLine
-import com.tp3.foodie.model.aDetalleEjemplo
-import com.tp3.foodie.model.platosEjemplo
-
+import com.tp3.foodie.model.detallesEjemplo
 @Composable
 fun DetailRoute(
     dishId: String,
@@ -20,7 +18,7 @@ fun DetailRoute(
 ) {
     val context = LocalContext.current
     val detalle = remember(dishId) {
-        platosEjemplo.first { it.id == dishId }.aDetalleEjemplo()
+        detallesEjemplo.first { it.id == dishId }
     }
     var talla by remember { mutableStateOf("M") }
     var cantidad by remember { mutableStateOf(1) }
@@ -44,7 +42,7 @@ fun DetailRoute(
                 CartLine(
                     dishId = detalle.id,
                     name = detalle.name,
-                    category = detalle.category,
+                    category = detalle.categoryName,
                     size = talla,
                     unitPrice = detalle.precio(talla),
                     quantity = cantidad,

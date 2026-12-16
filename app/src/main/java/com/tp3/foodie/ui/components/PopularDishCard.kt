@@ -64,7 +64,7 @@ fun PopularDishCard(
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 11.sp, fontWeight = FontWeight.SemiBold),
                     maxLines = 2
                 )
-                Text(dish.category, style = MaterialTheme.typography.bodySmall.copy(fontSize = 9.sp, fontWeight = FontWeight.Light), color = TextoTenue)
+                Text(dish.categoryName, style = MaterialTheme.typography.bodySmall.copy(fontSize = 9.sp, fontWeight = FontWeight.Light), color = TextoTenue)
                 Spacer(Modifier.height(15.dp))
                 Text(
                     dish.price.comoPrecio(),

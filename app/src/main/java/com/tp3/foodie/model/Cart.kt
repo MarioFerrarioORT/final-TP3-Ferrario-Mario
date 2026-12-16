@@ -10,7 +10,7 @@ data class CartLine(
     val imageUrl: String
 )
 
-// RF05: la línea es plato + talla. Mismo par -> suma cantidades; otra talla -> línea nueva.
+
 fun List<CartLine>.agregar(nueva: CartLine): List<CartLine> {
     val existe = any { it.dishId == nueva.dishId && it.size == nueva.size }
     return if (existe) {
@@ -22,5 +22,32 @@ fun List<CartLine>.agregar(nueva: CartLine): List<CartLine> {
     } else this + nueva
 }
 
-// NAV06: el badge muestra la suma de cantidades, no la cantidad de líneas.
 val List<CartLine>.totalItems: Int get() = sumOf { it.quantity }
+
+
+data class CartTotals(
+    val items: Int,
+    val subtotal: Double,
+    val deliveryFee: Double
+) {
+    val total: Double get() = subtotal + deliveryFee
+}
+
+// RF06: el costo de envío viene de la tienda (/v1/store); con el carrito vacío es 0
+fun List<CartLine>.totales(deliveryFeeTienda: Double): CartTotals {
+    val subtotal = sumOf { it.unitPrice * it.quantity }
+    return CartTotals(
+        items = totalItems,
+        subtotal = subtotal,
+        deliveryFee = if (isEmpty()) 0.0 else deliveryFeeTienda
+    )
+}
+
+fun List<CartLine>.cambiarCantidad(linea: CartLine, nuevaCantidad: Int): List<CartLine> =
+    map {
+        if (it.dishId == linea.dishId && it.size == linea.size) it.copy(quantity = nuevaCantidad)
+        else it
+    }
+
+fun List<CartLine>.quitar(linea: CartLine): List<CartLine> =
+    filterNot { it.dishId == linea.dishId && it.size == linea.size }

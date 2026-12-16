@@ -54,7 +54,7 @@ fun QuantityPill(
 
 // Dibuja "−" o "+" con líneas finas (un Text se vería más grueso que en Figma)
 @Composable
-private fun Simbolo(conVertical: Boolean, onClick: () -> Unit) {
+internal fun Simbolo(conVertical: Boolean, onClick: () -> Unit, color: Color = Color.Black) {
     Box(
         modifier = Modifier
             .size(23.dp)
@@ -66,7 +66,7 @@ private fun Simbolo(conVertical: Boolean, onClick: () -> Unit) {
             val grosor = 2.dp.toPx()
             val c = size.width / 2
             drawLine(
-                color = Color.Black,
+                color = color,
                 start = Offset(0f, c),
                 end = Offset(size.width, c),
                 strokeWidth = grosor,
@@ -74,7 +74,7 @@ private fun Simbolo(conVertical: Boolean, onClick: () -> Unit) {
             )
             if (conVertical) {
                 drawLine(
-                    color = Color.Black,
+                    color = color,
                     start = Offset(c, 0f),
                     end = Offset(c, size.height),
                     strokeWidth = grosor,

@@ -38,6 +38,7 @@ import kotlinx.coroutines.launch
 import kotlin.math.absoluteValue
 import androidx.compose.ui.platform.LocalConfiguration
 import com.tp3.foodie.R
+import com.tp3.foodie.model.categoriasEjemplo
 
 @Composable
 fun HomeScreen(
@@ -95,11 +96,11 @@ fun HomeScreen(
             ) {
                 state.categorias.forEachIndexed { indice, categoria ->
                     CategoryChip(
-                        text = categoria,
+                        text = categoria.name,
                         background = if (indice == 0) ChipDurazno else ChipBeige,
-                        selected = categoria == state.categoriaActiva,
-                        onClick = { onCategoriaClick(categoria) },
-                        icon = iconoDeCategoria(categoria)
+                        selected = categoria.id == state.categoriaActiva,
+                        onClick = { onCategoriaClick(categoria.id) },
+                        icon = iconoDeCategoria(categoria.id)
                     )
                 }
             }
@@ -179,10 +180,10 @@ fun HomeScreen(
     }
 }
 
-private fun iconoDeCategoria(categoria: String): Int? = when (categoria) {
-    "Vegetarian" -> R.drawable.ic_vegetarian
-    "Fast Food" -> R.drawable.ic_fastfood
-    "Ice Cream" -> R.drawable.ic_icecream
+private fun iconoDeCategoria(id: String): Int? = when (id) {
+    "vegetarian" -> R.drawable.ic_vegetarian
+    "fast_food" -> R.drawable.ic_fastfood
+    "ice_cream" -> R.drawable.ic_icecream
     else -> null
 }
 
@@ -194,8 +195,8 @@ private fun HomeScreenPreview() {
             state = HomeUiState(
                 destacados = platosEjemplo.take(3),
                 populares = platosEjemplo.drop(3),
-                categorias = listOf("Vegetarian", "Fast Food", "Ice Cream"),
-                categoriaActiva = "Vegetarian"
+                categorias = categoriasEjemplo,
+                categoriaActiva = "vegetarian"
             ),
             onBusquedaChange = {}, onFiltroClick = {}, onCategoriaClick = {},
             onDishClick = {}, onFavoritoClick = {},

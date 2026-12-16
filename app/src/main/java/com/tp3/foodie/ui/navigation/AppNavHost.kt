@@ -16,10 +16,15 @@ import com.tp3.foodie.model.totalItems
 import com.tp3.foodie.ui.screens.detail.DetailRoute
 import com.tp3.foodie.ui.screens.splash.SplashScreen
 import com.tp3.foodie.ui.screens.home.HomeRoute
+import com.tp3.foodie.model.Order
+import com.tp3.foodie.model.aPedido
+import com.tp3.foodie.ui.screens.cart.CartRoute
 @Composable
 fun AppNavHost() {
     val navController = rememberNavController()
     var carrito by remember { mutableStateOf(emptyList<CartLine>()) }
+    var pedidos by remember { mutableStateOf(emptyList<Order>()) }
+    val deliveryFee = 2.5
 
     NavHost(
         navController = navController,
@@ -48,7 +53,28 @@ fun AppNavHost() {
                 dishId = entry.arguments?.getString("dishId") ?: "",
                 itemsCarrito = carrito.totalItems,
                 onAddToCart = { carrito = carrito.agregar(it) },
-                onCartClick = { /* paso 5B */ }
+                onCartClick = {
+                    navController.navigate(Screen.Cart.route) {
+                        popUpTo(Screen.Home.route)
+                        launchSingleTop = true
+                    }
+                }
+            )
+        }
+
+        composable(Screen.Cart.route) {
+            CartRoute(
+                lineas = carrito,
+                pedidos = pedidos,
+                deliveryFee = deliveryFee,
+                onLineasChange = { carrito = it },
+                onCheckout = {
+                    val ahora = System.currentTimeMillis()
+                    pedidos = listOf(
+                        carrito.aPedido((pedidos.size + 1).toLong(), deliveryFee, ahora)
+                    ) + pedidos
+                    carrito = emptyList()
+                }
             )
         }
     }

@@ -7,52 +7,58 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import com.tp3.foodie.model.categoriasEjemplo
 import com.tp3.foodie.model.platosEjemplo
 import com.tp3.foodie.ui.components.DestinoBarra
+import com.tp3.foodie.ui.normalizado
 
-// TEMPORAL: guarda el estado con "remember" para poder probar la pantalla.
-// En el paso del ViewModel este archivo se reemplaza por un HomeViewModel.
 @Composable
 fun HomeRoute(onDishClick: (String) -> Unit) {
     val context = LocalContext.current
-    var platos by remember { mutableStateOf(platosEjemplo) }
     var busqueda by remember { mutableStateOf("") }
-    var categoria by remember { mutableStateOf<String?>(null) }
+    var categoriaActiva by remember { mutableStateOf<String?>(null) }
     var soloFavoritos by remember { mutableStateOf(false) }
+    var favoritos by remember { mutableStateOf(emptySet<String>()) }
+
+    val visibles = platosEjemplo
+        .map { it.copy(isFavorite = it.id in favoritos) }
+        .filter { plato ->
+            (categoriaActiva == null || plato.categoryId == categoriaActiva) &&
+                    (busqueda.isBlank() ||
+                            plato.name.normalizado().contains(busqueda.trim().normalizado())) &&
+                    (!soloFavoritos || plato.isFavorite)
+        }
 
     val aviso = { Toast.makeText(context, "Coming soon", Toast.LENGTH_SHORT).show() }
 
-    val visibles = platos.filter {
-        (!soloFavoritos || it.isFavorite) && it.name.contains(busqueda, ignoreCase = true)
-    }
-    val estado = HomeUiState(
-        destacados = visibles.filter { it.id in listOf("d01", "d02", "d03") },
-        populares = visibles,
-        categorias = listOf("Vegetarian", "Fast Food", "Ice Cream"),
-        categoriaActiva = categoria,
-        busqueda = busqueda,
-        soloFavoritos = soloFavoritos
-    )
-
     HomeScreen(
-        state = estado,
+        state = HomeUiState(
+            destacados = visibles.filter { it.featured },   // section=featured
+            populares = visibles.filter { it.popular },     // section=popular
+            categorias = categoriasEjemplo,
+            categoriaActiva = categoriaActiva,
+            busqueda = busqueda,
+            soloFavoritos = soloFavoritos
+        ),
         onBusquedaChange = { busqueda = it },
         onFiltroClick = {
             busqueda = ""
-            categoria = null
+            categoriaActiva = null
         },
-        onCategoriaClick = { c -> categoria = if (categoria == c) null else c },
+        onCategoriaClick = { id ->
+            categoriaActiva = if (categoriaActiva == id) null else id
+        },
         onDishClick = onDishClick,
         onFavoritoClick = { id ->
-            platos = platos.map { if (it.id == id) it.copy(isFavorite = !it.isFavorite) else it }
+            favoritos = if (id in favoritos) favoritos - id else favoritos + id
         },
         onMenuClick = aviso,
         onAvatarClick = aviso,
         onBarraSelect = { destino ->
             when (destino) {
-                DestinoBarra.HOME -> soloFavoritos = false
-                DestinoBarra.FAVORITES -> soloFavoritos = true
-                else -> aviso()
+                DestinoBarra.HOME -> { soloFavoritos = false }
+                DestinoBarra.FAVORITES -> { soloFavoritos = true }   // NAV04
+                else -> aviso()                                      // NAV05
             }
         }
     )

@@ -32,8 +32,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tp3.foodie.R
-import com.tp3.foodie.model.aDetalleEjemplo
-import com.tp3.foodie.model.platosEjemplo
+import com.tp3.foodie.model.detallesEjemplo
 import com.tp3.foodie.ui.comoPrecio
 import com.tp3.foodie.ui.components.CartIconButton
 import com.tp3.foodie.ui.components.DishPhotoWithLeaves
@@ -79,7 +78,6 @@ fun DetailScreen(
                 .fillMaxSize()
                 .padding(top = padding.calculateTopPadding())
         ) {
-            // ---- Contenido que hace scroll ----
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -101,7 +99,6 @@ fun DetailScreen(
                 )
                 Spacer(Modifier.height(32.dp))
 
-                // El padding horizontal va solo en los textos
                 Column(modifier = Modifier.padding(horizontal = 20.dp)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -126,7 +123,7 @@ fun DetailScreen(
                                     modifier = Modifier.size(20.dp)
                                 )
                                 Text(
-                                    "(4.0)",
+                                    "(${plato.rating})",
                                     color = Naranja,
                                     style = tipos.titleMedium.copy(fontSize = 16.sp)
                                 )
@@ -160,11 +157,10 @@ fun DetailScreen(
                         style = tipos.bodyMedium.copy(lineHeight = 18.sp)
                     )
                 }
-                // Espacio final: el último renglón puede subir por encima de los botones
+
                 Spacer(Modifier.height(140.dp))
             }
 
-            // ---- Botones flotando encima, con degradé ----
             Row(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
@@ -199,7 +195,7 @@ private fun DetailScreenPreview() {
     FoodieTheme {
         DetailScreen(
             state = DetailUiState(
-                plato = platosEjemplo.first().aDetalleEjemplo(),
+                plato = detallesEjemplo.first(),
                 cantidad = 3,
                 esFavorito = true,
                 itemsCarrito = 3

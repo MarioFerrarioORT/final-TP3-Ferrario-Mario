@@ -65,7 +65,7 @@ fun FeaturedDishCard(
             ) {
                 Text(dish.name, style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(6.dp))
-                Text(dish.category, style = MaterialTheme.typography.bodySmall, color = TextoTenue)
+                Text(dish.categoryName, style = MaterialTheme.typography.bodySmall, color = TextoTenue)
                 Spacer(Modifier.height(27.dp))
                 Text(
                     dish.price.comoPrecio(),
